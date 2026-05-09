@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHONDORO // Live BTC/USDT Forecast</title>
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <a class="brand" href="#">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3,16 8,11 12,14 16,8 21,12"></polyline>
+                        <circle cx="21" cy="12" r="1.4" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">MHONDORO</span>
+                    <span class="brand-tag">Foundation Model // Financial K-Lines</span>
+                </span>
+            </a>
+            <nav class="header-nav">
+                <span class="pill pill-emerald">
+                    <span class="pulse-dot"></span>
+                    Live
+                </span>
+                <a href="https://huggingface.co/chifural" target="_blank" rel="noopener" class="repo-link">View on Hugging Face</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-inner">
+            <span class="eyebrow">// probabilistic forecast terminal // v2026</span>
+            <h1 class="project-title">Mhondoro<span class="title-glyph">.</span></h1>
+            <p class="subtitle">A live demonstration of <em>"Mhondoro: A Foundation Model for the Language of Financial Markets"</em> &mdash; pre-trained on 45+ exchanges, deployed against BTC/USDT 1H candles in production.</p>
+            <div class="hero-ribbon">
+                <span class="ribbon-cell"><span class="ribbon-key">Symbol</span><span class="ribbon-val">BTC/USDT</span></span>
+                <span class="ribbon-cell"><span class="ribbon-key">Interval</span><span class="ribbon-val">1H</span></span>
+                <span class="ribbon-cell"><span class="ribbon-key">Source</span><span class="ribbon-val">BINANCE</span></span>
+                <span class="ribbon-cell"><span class="ribbon-key">Model</span><span class="ribbon-val">mhondoro-mini.4M</span></span>
+                <span class="ribbon-cell"><span class="ribbon-key">Sync</span><span class="ribbon-val">2026-05-09 17:00:25 UTC</span></span>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="live-dashboard">
+            <header class="section-head">
+                <span class="section-tag">// 01</span>
+                <h2>Live BTC/USDT Forecast Dashboard</h2>
+                <span class="pill pill-cyan">
+                    <span class="pulse-dot"></span>
+                    Streaming
+                </span>
+            </header>
+
+            <div class="metadata">
+                <span><span class="meta-key">Last Sync (UTC)</span><strong id="update-time">2026-05-09 17:00:25</strong></span>
+                <span><span class="meta-key">Source</span><strong>Binance</strong></span>
+                <span><span class="meta-key">Interval</span><strong>1-Hour</strong></span>
+            </div>
+
+            <div class="metrics-container">
+                <article class="metric-card">
+                    <header class="metric-head">
+                        <span class="metric-dot dot-emerald"></span>
+                        <h3>Upside Probability <span class="metric-window">// next 24h</span></h3>
+                    </header>
+                    <p class="metric-value" id="upside-prob">66.7<span class="metric-unit">%</span></p>
+                    <div class="metric-desc">Model confidence that price in 24 hours exceeds the last known close.</div>
+                </article>
+                <article class="metric-card">
+                    <header class="metric-head">
+                        <span class="metric-dot dot-violet"></span>
+                        <h3>Volatility Amplification <span class="metric-window">// next 24h</span></h3>
+                    </header>
+                    <p class="metric-value" id="vol-amp-prob">100.0<span class="metric-unit">%</span></p>
+                    <div class="metric-desc">Probability that predicted 24h volatility exceeds recent historical volatility.</div>
+                </article>
+            </div>
+
+            <article class="chart-wrapper">
+                <header class="chart-head">
+                    <h3>24-Hour Probabilistic Forecast</h3>
+                    <span class="pill pill-amber">Monte Carlo // N=30</span>
+                </header>
+                <p class="chart-caption">The chart shows historical price (cyan) and the probabilistic forecast (amber). The amber line is the mean of multiple Monte Carlo simulations; the shaded band represents the full distribution of predicted outcomes &mdash; effectively the model's uncertainty horizon.</p>
+                <div class="chart-container">
+                    <img src="prediction_chart.png" alt="BTC/USDT price and volume forecast chart" class="chart-img">
+                    <span class="chart-watermark">MHONDORO // BTC-USDT // 1H</span>
+                </div>
+            </article>
+        </section>
+
+        <section id="methodology">
+            <header class="section-head">
+                <span class="section-tag">// 02</span>
+                <h2>Methodology</h2>
+            </header>
+            <p>This demo showcases the forecasting results of <strong>Mhondoro</strong>, a foundation model pre-trained on the language of financial markets. Predictions are generated through the following pipeline:</p>
+            <ul class="method-list">
+                <li>
+                    <span class="method-key">Model</span>
+                    <span class="method-val"><code>mhondoro-mini</code> (4M parameters) auto-regressively predicts future K-line tokens.</span>
+                </li>
+                <li>
+                    <span class="method-key">Context</span>
+                    <span class="method-val">Last 360 hours (~15 days) of BTC/USDT 1H K-line data from Binance.</span>
+                </li>
+                <li>
+                    <span class="method-key">Sampling</span>
+                    <span class="method-val">Monte Carlo (N=30 paths) generates a distribution of trajectories &mdash; not a single point forecast.</span>
+                </li>
+                <li>
+                    <span class="method-key">Output</span>
+                    <span class="method-val">Mean forecast (solid line), uncertainty band (shaded), and the probability metrics shown above.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="about-project">
+            <header class="section-head">
+                <span class="section-tag">// 03</span>
+                <h2>About the Project</h2>
+            </header>
+            <p>Mhondoro is the first open-source foundation model for financial candlesticks (K-lines), trained on data from over 45 global exchanges. It is designed as a unified backbone for diverse quantitative finance tasks &mdash; forecasting, volatility estimation, regime detection, and downstream fine-tuning.</p>
+            <div class="project-links">
+                <a href="https://huggingface.co/chifural" class="btn btn-primary" target="_blank" rel="noopener">View on Hugging Face</a>
+                <a href="#live-dashboard" class="btn btn-ghost">Back to Dashboard</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            MIT <span class="sep">//</span> 2026 Louis Chifura <span class="sep">//</span> chifural/mhondoro
+        </div>
+    </footer>
+</body>
+</html>
